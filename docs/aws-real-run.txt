@@ -1,0 +1,36 @@
+=== REAL AWS RUN: nextwork-add-custom-slots-to-a-lex-chatbot  2026-12-02 21:39 CST  region us-east-1 ===
+[21:39:18] created IAM role NW-LexRole-f1fe30 (Lex runtime role)
+[21:39:29] created Lex V2 bot BankerBot-f1fe30 (1B3HLZXVFM)
+  slot type accountType: 3 values
+  intent WelcomeIntent: 7 utterances, slots=[]
+  intent FallbackIntent: custom closing response
+  intent CheckBalance: 7 utterances, slots=['dateOfBirth', 'accountType']
+[21:39:34] building locale en_US ...
+[21:40:02] locale built
+
+=== Conversation with the REAL bot (lexv2-runtime recognize-text, TestBotAlias) ===
+--- new session
+you> Hi
+bot> Hi! I'm BB, the Banking Bot. How can I help you today?   [intent=WelcomeIntent state=Fulfilled]
+--- new session
+you> Check my account balance
+bot> For verification purposes, what is your date of birth?   [intent=CheckBalance state=InProgress]
+you> 1990-04-21
+bot> What type of account would you like to check?   [intent=CheckBalance state=InProgress]
+you> savings
+bot> Intent CheckBalance fulfilled   [intent=CheckBalance state=Fulfilled]
+--- new session
+you> What is the balance in my visa account?
+bot> For verification purposes, what is your date of birth?   [intent=CheckBalance state=InProgress]
+you> April 21 1990
+bot> Intent CheckBalance fulfilled   [intent=CheckBalance state=Fulfilled]
+--- new session
+you> what is the weather on Mars
+bot> Hmm, I didn't catch that. Try something like 'check my balance' or 'transfer money'.   [intent=FallbackIntent state=Fulfilled]
+
+=== TEARDOWN 21:40:05 ===
+deleted Lex bot 1B3HLZXVFM
+deleted IAM role NW-LexRole-f1fe30
+bots left in account: none
+lambdas left: none
+=== teardown verified 21:40:08 ===
